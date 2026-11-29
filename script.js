@@ -1,59 +1,62 @@
-// == d/l mode ==
-const root = document.documentElement;
-const themeToggle = document.getElementById("theme-toggle");
-const themeIcon = document.getElementById("theme-toggle-icon");
+// ===== 1. DARK MODE TOGGLE =====
+// Tema gelap = class "dark" pada <body>, diaktifkan/dimatikan lewat JavaScript.
+const tombolTema = document.querySelector("#theme-toggle");
+const ikonTema = document.querySelector("#theme-toggle-icon");
 
-// Terapkan tema ("dark" atau "light") ke halaman dan perbarui tombol.
-// Ikon menunjukkan tema yang sedang aktif (☀️ = Light, 🌙 = Dark).
-const applyTheme = (theme) => {
-  root.setAttribute("data-theme", theme);
-  const isDark = theme === "dark";
-  themeIcon.textContent = isDark ? "🌙" : "☀️";
-  themeToggle.setAttribute(
+// Perbarui ikon & label tombol sesuai tema aktif (☀️ = Light, 🌙 = Dark)
+const perbaruiTombol = () => {
+  const gelap = document.body.classList.contains("dark");
+  ikonTema.textContent = gelap ? "🌙" : "☀️";
+  tombolTema.setAttribute(
     "aria-label",
-    isDark ? "Ganti ke tema terang" : "Ganti ke tema gelap"
+    gelap ? "Ganti ke tema terang" : "Ganti ke tema gelap"
   );
 };
 
-// Ambil tema tersimpan (default: light = tampilan awal)
-let savedTheme = "light";
+// Pulihkan tema tersimpan (default: light = tampilan awal)
 try {
-  savedTheme = localStorage.getItem("theme") || "light";
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+  }
 } catch (e) {
   // localStorage tidak tersedia; pakai default
 }
-applyTheme(savedTheme);
+perbaruiTombol();
 
-themeToggle.addEventListener("click", () => {
-  const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  applyTheme(nextTheme);
+tombolTema.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  perbaruiTombol();
   try {
-    localStorage.setItem("theme", nextTheme);
+    localStorage.setItem(
+      "theme",
+      document.body.classList.contains("dark") ? "dark" : "light"
+    );
   } catch (e) {
     // abaikan jika penyimpanan diblokir
   }
 });
 
-// == form handl ==
-const contactForm = document.querySelector(".contact-form");
-const formMessage = document.getElementById("form-message");
+// ===== 2. FORM HANDLING =====
+const form = document.querySelector("#form-kontak");
+const konfirmasi = document.querySelector("#konfirmasi");
 
-contactForm.addEventListener("submit", (event) => {
+form.addEventListener("submit", (event) => {
   event.preventDefault(); // cegah halaman reload
 
-  const nama = document.getElementById("name").value.trim();
+  const nama = document.querySelector("#name").value.trim();
 
-  // textContent (bukan innerHTML) biar yg input aman 
-  formMessage.textContent = `Halo ${nama}, pesan Anda berhasil terkirim!`;
-  formMessage.classList.add("show");
+  // textContent (bukan innerHTML) agar input pengguna aman
+  konfirmasi.textContent = "Halo " + nama + ", pesan Anda berhasil terkirim!";
+  konfirmasi.classList.add("show");
 
-  contactForm.reset();
+  form.reset();
 });
 
-// ==biar smut==
-const navLinks = document.querySelectorAll('a[href^="#"]');
+// ===== 3. SMOOTH SCROLL =====
+// CSS (html { scroll-behavior: smooth }) sudah ada; ini tambahan lewat JavaScript.
+const linkMenu = document.querySelectorAll('a[href^="#"]');
 
-navLinks.forEach((link) => {
+linkMenu.forEach((link) => {
   link.addEventListener("click", (event) => {
     const target = document.querySelector(link.getAttribute("href"));
     if (!target) return;

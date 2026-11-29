@@ -908,7 +908,7 @@ textarea.form-input {
   }
 }
 
-/* buat di mbl perkecil sedikit lagi supaya navbar tetap muat di samping judul */
+/* HP kecil: perkecil sedikit lagi supaya navbar tetap muat di samping judul */
 @media (max-width: 360px) {
   :root {
     --gutter: 14px;
@@ -945,11 +945,11 @@ textarea.form-input {
   }
 }
 /* =========================================================
-   (script.js)
-   Tema default = Light (tampilan awal, tanpa override). Dark aktif lewat html[data-theme="dark"]
+   INTERAKTIVITAS (script.js)
+   Tema default = Light (tampilan awal, tanpa override). Dark aktif lewat class "dark" pada <body>
    ========================================================= */
 
-/* transisi alus saat ganti tema */
+/* transisi halus saat ganti tema */
 body,
 .about-section,
 .projects-section,
@@ -960,7 +960,7 @@ body,
   transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
 }
 
-/* tombol toggle */
+/* tombol toggle tema (ikon saja, di dalam navbar) */
 .theme-toggle {
   flex: none;
   display: inline-flex;
@@ -1015,47 +1015,47 @@ body,
 }
 
 /* ---------- DARK THEME: seluruh halaman ---------- */
-html[data-theme="dark"] body,
-html[data-theme="dark"] .about-section,
-html[data-theme="dark"] .projects-section,
-html[data-theme="dark"] .skills-section,
-html[data-theme="dark"] .contact-section,
-html[data-theme="dark"] .footer {
+body.dark,
+body.dark .about-section,
+body.dark .projects-section,
+body.dark .skills-section,
+body.dark .contact-section,
+body.dark .footer {
   background: #030a12;
   color: #e6edf5;
 }
 
-html[data-theme="dark"] .about-description {
+body.dark .about-description {
   background: linear-gradient(180deg, #0f2236 0%, #060f1a 100%);
   border-color: rgba(208, 245, 255, 0.25);
 }
 
-html[data-theme="dark"] .skills-table,
-html[data-theme="dark"] .contact-form {
-  border-color: #93abc7a9;
-  background: linear-gradient(180deg, #a4b4c0 0%, #5b7085 60%, #2b435a 100%);
+body.dark .skills-table,
+body.dark .contact-form {
+  border-color: #030a12;
+  background: linear-gradient(180deg, #3a566f 0%, #243b52 60%, #17293b 100%);
 }
 
-html[data-theme="dark"] .skills-no,
-html[data-theme="dark"] .skills-name,
-html[data-theme="dark"] .skills-level,
-html[data-theme="dark"] .form-label {
+body.dark .skills-no,
+body.dark .skills-name,
+body.dark .skills-level,
+body.dark .form-label {
   color: #f1f6fb;
 }
 
-html[data-theme="dark"] .skills-tbody .skills-row:hover td {
+body.dark .skills-tbody .skills-row:hover td {
   color: var(--white);
 }
 
-html[data-theme="dark"] .form-input {
+body.dark .form-input {
   color: var(--white);
 }
 
-html[data-theme="dark"] .contact-title {
+body.dark .contact-title {
   color: var(--hello);
 }
 
-html[data-theme="dark"] .footer-text {
+body.dark .footer-text {
   color: rgba(230, 237, 245, 0.6);
 }
 
@@ -1065,7 +1065,7 @@ html[data-theme="dark"] .footer-text {
     font-size: clamp(9px, 2.6vw, 14px);
   }
 
-  /* ikon aja, ukuran kecil biar navbar muat di mobl */
+  /* ikon saja, ukuran kecil agar navbar tetap muat di HP */
   .theme-toggle {
     width: 28px;
     height: 28px;
@@ -1081,31 +1081,31 @@ html[data-theme="dark"] .footer-text {
 }
 
 /* ---------- DARK THEME: hero + header ---------- */
-html[data-theme="dark"] .hero-section {
+body.dark .hero-section {
   background: linear-gradient(180deg, #0d2b45 0%, var(--c2) 0%, #14304f 40%, var(--c1) 100%);
 }
 
-html[data-theme="dark"] .header {
+body.dark .header {
   background: rgba(9, 32, 51, 0.55);
   border-bottom-color: rgba(255, 255, 255, 0.18);
 }
 
-html[data-theme="dark"] .header-title,
-html[data-theme="dark"] .nav-link {
+body.dark .header-title,
+body.dark .nav-link {
   color: var(--hello);
 }
 
-html[data-theme="dark"] .nav-link:hover {
+body.dark .nav-link:hover {
   color: var(--white);
   background: rgba(255, 255, 255, 0.16);
 }
 
-html[data-theme="dark"] .navbar {
+body.dark .navbar {
   border-color: rgba(255, 255, 255, 0.25);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
 }
 
-html[data-theme="dark"] .theme-toggle {
+body.dark .theme-toggle {
   background: rgba(255, 255, 255, 0.18);
 }
 
