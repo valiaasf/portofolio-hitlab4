@@ -254,7 +254,7 @@ img {
 }
 
 /* =========================================================
-   ABOUT  (tanpa foto, full teks)
+   ABOUT
    ========================================================= */
 .about-section {
   min-height: 100vh;
@@ -492,6 +492,131 @@ img {
 }
 
 /* =========================================================
+   USERS (Web API)
+   ========================================================= */
+.users-section {
+  min-height: 100vh;
+  padding: 140px var(--gutter) 80px;
+  background: var(--c1);
+}
+
+.users-title {
+  margin-bottom: 12px;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--white);
+}
+
+.users-subtitle {
+  margin-bottom: 40px;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--c5);
+}
+
+/* tombol kembali ke portofolio (halaman users.html) */
+.users-back {
+  display: inline-block;
+  margin-bottom: 40px;
+  padding: 10px 26px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--hello);
+  border: 2px solid var(--c4);
+  border-radius: 999px;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.users-subtitle + .users-back {
+  margin-top: -16px;
+}
+
+.users-back:hover {
+  background: var(--hello);
+  color: var(--c1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(208, 245, 255, 0.3);
+}
+
+/* teks status: "Memuat data..." / pesan error */
+.api-status {
+  display: none;
+  margin-bottom: 24px;
+  padding: 16px 24px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--c1);
+  background: var(--hello);
+  border-radius: 18px;
+}
+
+.api-status.show {
+  display: block;
+}
+
+.api-status.error {
+  color: #5b0f1f;
+  background: #ffd9e1;
+  box-shadow: 0 0 24px rgba(189, 97, 135, 0.45);
+}
+
+/* kartu: lebar tetap, kalau tidak muat turun ke baris bawah & tetap di tengah */
+.user-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.user-card {
+  flex: 0 1 300px;
+  width: 300px;
+  max-width: 100%;
+  padding: 28px;
+  border: 4px solid var(--c1);
+  border-radius: 28px;
+  background: var(--card-grad);
+  box-shadow:
+    0 0 30px rgba(118, 162, 204, 0.22),
+    inset 0 -3px 0 rgba(118, 162, 204, 0.9);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 36px rgba(208, 245, 255, 0.45),
+    inset 0 -3px 0 rgba(118, 162, 204, 0.9);
+}
+
+.user-name {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--c1);
+}
+
+.user-row {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--black);
+  word-break: break-word;
+}
+
+.user-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c2);
+}
+
+/* =========================================================
    CONTACT
    ========================================================= */
 .contact-section {
@@ -645,7 +770,6 @@ textarea.form-input {
 /* =========================================================
    RESPONSIVE
    Laptop kecil / tablet (≤ 1024px) → HP (≤ 768px) → HP kecil (≤ 360px)
-   Navbar TETAP di samping judul di semua ukuran layar
    ========================================================= */
 @media (max-width: 1024px) {
   .header-bar {
@@ -693,6 +817,10 @@ textarea.form-input {
   .projects-title,
   .skills-title {
     font-size: 56px;
+  }
+
+  .users-title {
+    font-size: 38px;
   }
 
   .about-description {
@@ -800,10 +928,11 @@ textarea.form-input {
     margin: 0 auto;
   }
 
-  /* ---- section umum ---- */
+  /* -- section umum -- */
   .about-section,
   .projects-section,
   .skills-section,
+  .users-section,
   .contact-section {
     min-height: 0;
     padding: 56px var(--gutter);
@@ -816,7 +945,7 @@ textarea.form-input {
     font-size: clamp(32px, 9vw, 44px);
   }
 
-  /* ---- about ---- */
+  /* -- about -- */
   .about-content {
     grid-template-columns: 1fr;
     row-gap: 24px;
@@ -829,7 +958,7 @@ textarea.form-input {
     line-height: 1.6;
   }
 
-  /* ---- project ---- */
+  /* -- project -- */
   .projects-title {
     margin-bottom: 28px;
     letter-spacing: 0.2em;
@@ -845,7 +974,7 @@ textarea.form-input {
     border-radius: 18px;
   }
 
-  /* ---- skills ---- */
+  /* -- skills -- */
   .skills-title {
     margin-bottom: 24px;
   }
@@ -866,7 +995,41 @@ textarea.form-input {
     font-size: 14px;
   }
 
-  /* ---- contact ---- */
+  /* -- users (Web API) -- */
+  .users-section {
+    padding-top: 100px;
+  }
+
+  .users-title {
+    font-size: clamp(26px, 7vw, 32px);
+  }
+
+  .users-subtitle {
+    margin-bottom: 24px;
+    font-size: 15px;
+  }
+
+  .user-list {
+    gap: 16px;
+  }
+
+  .user-card {
+    flex-basis: min(90vw, 340px);
+    width: min(90vw, 340px);
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .user-name {
+    font-size: 19px;
+  }
+
+  .api-status {
+    font-size: 16px;
+    padding: 14px 16px;
+  }
+
+  /* - CP - */
   .contact-title {
     gap: 12px;
     margin-bottom: 24px;
@@ -908,7 +1071,7 @@ textarea.form-input {
   }
 }
 
-/* HP kecil: perkecil sedikit lagi supaya navbar tetap muat di samping judul */
+/* Mob */
 @media (max-width: 360px) {
   :root {
     --gutter: 14px;
@@ -923,10 +1086,7 @@ textarea.form-input {
   }
 }
 
-/* Layar sentuh (HP/tablet) tidak punya hover:
-   semua kartu tampil tajam (tidak blur), tapi info project
-   (nama, deskripsi, tombol Explore) hanya muncul di kartu yang
-   disentuh/difokus. Butuh tabindex="0" pada .project-card di HTML. */
+/* LS */
 @media (hover: none) {
   .project-card {
     
@@ -945,15 +1105,15 @@ textarea.form-input {
   }
 }
 /* =========================================================
-   INTERAKTIVITAS (script.js)
-   Tema default = Light (tampilan awal, tanpa override). Dark aktif lewat class "dark" pada <body>
-   ========================================================= */
+    DARK THEME
+    ========================================================= */
 
 /* transisi halus saat ganti tema */
 body,
 .about-section,
 .projects-section,
 .skills-section,
+.users-section,
 .contact-section,
 .footer,
 .about-description {
@@ -1014,11 +1174,12 @@ body,
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- DARK THEME: seluruh halaman ---------- */
+/* ---  dt --- */
 body.dark,
 body.dark .about-section,
 body.dark .projects-section,
 body.dark .skills-section,
+body.dark .users-section,
 body.dark .contact-section,
 body.dark .footer {
   background: #030a12;
@@ -1031,7 +1192,8 @@ body.dark .about-description {
 }
 
 body.dark .skills-table,
-body.dark .contact-form {
+body.dark .contact-form,
+body.dark .user-card {
   border-color: #030a12;
   background: linear-gradient(180deg, #3a566f 0%, #243b52 60%, #17293b 100%);
 }
@@ -1039,8 +1201,14 @@ body.dark .contact-form {
 body.dark .skills-no,
 body.dark .skills-name,
 body.dark .skills-level,
-body.dark .form-label {
+body.dark .form-label,
+body.dark .user-name,
+body.dark .user-row {
   color: #f1f6fb;
+}
+
+body.dark .user-label {
+  color: var(--c4);
 }
 
 body.dark .skills-tbody .skills-row:hover td {
@@ -1080,7 +1248,7 @@ body.dark .footer-text {
   }
 }
 
-/* ---------- DARK THEME: hero + header ---------- */
+/* -- DT: hero N header -- */
 body.dark .hero-section {
   background: linear-gradient(180deg, #0d2b45 0%, var(--c2) 0%, #14304f 40%, var(--c1) 100%);
 }

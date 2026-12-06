@@ -40,17 +40,20 @@ tombolTema.addEventListener("click", () => {
 const form = document.querySelector("#form-kontak");
 const konfirmasi = document.querySelector("#konfirmasi");
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault(); // cegah halaman reload
+// form hanya ada di index.html (script ini juga dipakai users.html)
+if (form) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault(); // cegah halaman reload
 
-  const nama = document.querySelector("#name").value.trim();
+    const nama = document.querySelector("#name").value.trim();
 
-  // textContent (bukan innerHTML) agar input pengguna aman
-  konfirmasi.textContent = "Halo " + nama + ", pesan Anda berhasil terkirim!";
-  konfirmasi.classList.add("show");
+    // textContent (bukan innerHTML) agar input pengguna aman
+    konfirmasi.textContent = "Halo " + nama + ", pesan Anda berhasil terkirim!";
+    konfirmasi.classList.add("show");
 
-  form.reset();
-});
+    form.reset();
+  });
+}
 
 // ===== 3. SMOOTH SCROLL =====
 // CSS (html { scroll-behavior: smooth }) sudah ada; ini tambahan lewat JavaScript.

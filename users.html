@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users | Valia's Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="body">
+    <header class="header">
+      <div class="header-bar">
+        <a href="index.html">
+          <h1 class="header-title">valiasf.</h1>
+        </a>
+        <nav class="navbar">
+          <a class="nav-link" href="index.html#herosection">Home</a>
+          <a class="nav-link" href="index.html#aboutsection">About Me</a>
+          <a class="nav-link" href="index.html#projects">Project</a>
+          <a class="nav-link" href="index.html#skills">Skills</a>
+          <a class="nav-link" href="users.html">Users</a>
+          <a class="nav-link" href="index.html#contact">Contact</a>
+          <!-- Tombol Dark / Light mode -->
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema">
+            <span class="theme-toggle-icon" id="theme-toggle-icon" aria-hidden="true">☀️</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- USERS (Web API) -->
+      <div id="users" class="users-section">
+        <h2 class="users-title">Users</h2>
+        <p class="users-subtitle">Data fetched live from the internet using the Fetch API (JSONPlaceholder).</p>
+        <a class="users-back" href="index.html">&larr; Back to Portfolio</a>
+
+        <!-- "Loading data..." / error message -->
+        <div id="status-api" class="api-status" role="status" aria-live="polite"></div>
+
+        <!-- kartu dibuat otomatis oleh users.js -->
+        <div id="daftar" class="user-list"></div>
+      </div>
+    </main>
+
+    <hr class="divider">
+
+    <footer class="footer">
+      <p class="footer-text">&copy; 2026 Valia Safakananda</p>
+    </footer>
+
+    <!-- script.js = dark mode (dipakai bersama index.html), users.js = Web API -->
+    <script src="script.js"></script>
+    <script src="users.js"></script>
+  </body>
+</html>
